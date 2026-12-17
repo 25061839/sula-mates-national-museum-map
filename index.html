@@ -343,7 +343,7 @@ function draw(){
  $("nav").innerHTML=G.map(x=>`<button data-g="${x.id}" class="${x.id==cur?"on":""}"${x.id==cur?' aria-current="page"':""}>${esc(x[L])}</button>`).join("");
  let s;
  if(three){const [x0,y0,cw,ch]=g.crop;
-  s=`<svg viewBox="${x0} ${y0} ${cw} ${ch}" role="img" aria-label="${esc(g[L]+" · "+u.v3)}"><image href="${g.img}" x="${x0}" y="${y0}" width="${cw}" height="${ch}"/>`;
+  s=`<svg viewBox="0 0 1330 720" role="img" aria-label="${esc(g[L]+" · "+u.v3)}"><image href="${g.img}" x="${x0}" y="${y0}" width="${cw}" height="${ch}"/>`;
  }else{
   s=`<svg viewBox="0 0 1100 460" role="img" aria-label="${esc(g[L]+" · "+u.v2)}"><rect class="fl" x="20" y="20" width="1060" height="420" rx="8"/>`;
   for(let i=1;i<g.c;i++){const x=20+1060*i/g.c;s+=`<line class="gr" x1="${x}" y1="20" x2="${x}" y2="440"/>`}
