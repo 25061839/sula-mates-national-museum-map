@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan Dalaman Muzium Negara</title>
+<meta name="claude:search" content="An indoor visitor guide to Muzium Negara in Kuala Lumpur, in Malay, English and Chinese. Visitors switch between illustrated 3D gallery views and simple floor plans, tap numbered pins for exhibit notes, search, mark exhibits as visited and get step-by-step routes. A museum wayfinding map and exhibit companion.">
+<meta name="description" content="Indoor guide to Muzium Negara, Kuala Lumpur, in Bahasa Melayu, English and 中文: 3D gallery views, floor plans, exhibit notes, search and step-by-step routes.">
+<meta name="theme-color" content="#eef3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1c1b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Muzium Negara Indoor Guide">
+<meta property="og:description" content="3D gallery views, floor plans, exhibit notes and routes for Muzium Negara. BM · EN · 中文">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/dewan.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312312f'/%3E%3Ccircle cx='16' cy='13' r='7' fill='%23e0b04f'/%3E%3Cpath d='M16 29l-6-10h12z' fill='%23e0b04f'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/a.webp">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12312f;--mute:#4d6b68;--line:#c5d6d2;--floor:#f8fbfa;--wall:#12312f;--acc:#8a6216;--accT:#fff;--fac:#d3e0dd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c1b;--card:#162a28;--ink:#e4efec;--mute:#9bb8b3;--line:#2c4744;--floor:#12211f;--wall:#7fb5ac;--acc:#e0b04f;--accT:#1b1405;--fac:#26403d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:1040px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font:600 28px/1.15 Georgia,"Times New Roman",serif;margin:0}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:inherit}
+.sub{color:var(--mute);margin:4px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,g:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;min-height:36px}
+.seg .on{background:var(--ink);color:var(--bg)}
+.skip{position:absolute;left:-999px}.skip:focus{left:14px;top:10px;z-index:9;background:var(--card);padding:8px 12px;border-radius:8px}
+#q{width:100%;margin-top:14px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+#res{margin-top:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bar .note{margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+nav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px}
+nav .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:0 0 10px}
+.intro{margin:0 0 10px;max-width:64ch}
+.map{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);-webkit-overflow-scrolling:touch}
+.map svg{min-width:740px;width:100%;display:block}
+.map.v3 svg{min-width:900px}
+.hint{display:none;font-size:13px;color:var(--mute);margin:6px 2px 0}
+@media(max-width:900px){.hint{display:block}}
+.fl{fill:var(--floor);stroke:var(--wall);stroke-width:6}
+.gr{stroke:var(--line);stroke-width:1.5;stroke-dasharray:8 8}
+.pin{cursor:pointer}
+.pin .b{fill:var(--acc);stroke:var(--card);stroke-width:4}
+.pin .f{fill:var(--fac);stroke:var(--wall);stroke-width:2}
+.pin text{text-anchor:middle;font:700 19px system-ui,sans-serif;fill:var(--accT);pointer-events:none}
+.pin .f+text{fill:var(--ink);font-size:15px}
+.pin.sel .b,.pin.sel .f{stroke:var(--ink);stroke-width:6}
+.pin.v .b{opacity:.55}
+.v3 .pin .b{fill:#8a6216;stroke:#fff;stroke-width:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.v3 .pin text{fill:#fff;font-size:17px}
+.v3 .pin .f{fill:#12312f;stroke:#fff;stroke-width:2.5;opacity:.88}
+.v3 .pin .f+text{fill:#fff;font-size:13px}
+.v3 .pin.sel .b,.v3 .pin.sel .f{stroke:#e0b04f;stroke-width:6;opacity:1}
+.v3 .pin.v .b{opacity:.6}
+.v3 .rt{stroke:#c0392b}.v3 .rs{stroke:#c0392b;fill:#fff}.v3 .re{fill:#c0392b}
+h2{font:600 19px Georgia,serif;margin:22px 0 8px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+li button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:48px}
+.n{flex:none;min-width:28px;height:28px;padding:0 4px;border-radius:50%;background:var(--acc);color:var(--accT);display:grid;place-items:center;font-weight:700;font-size:14px}
+.n.fc{background:var(--fac);color:var(--ink);font-size:12px;border-radius:8px}
+.ok{margin-left:auto;color:var(--acc);font-weight:700}
+.where{color:var(--mute);font-size:13px}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:var(--card);border-top:3px solid var(--acc);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));z-index:5}
+@media(min-width:900px){#sheet{left:auto;right:20px;bottom:20px;width:420px;border-radius:16px;border:1px solid var(--line);border-top:3px solid var(--acc)}}
+#sheet[hidden]{display:none}#sheet:focus{outline:none}
+#sheet h3{font:600 24px/1.2 Georgia,serif;margin:0 170px 2px 0}
+@media(max-width:480px){#sheet h3{margin:34px 0 2px}}
+#sheet h4{margin:16px 0 2px;font-size:15px}
+#sheet p{margin:0;color:var(--mute);max-width:60ch}
+#sheet a{color:var(--acc)}
+.tb{position:absolute;top:12px;display:flex;gap:6px;right:14px}
+.tb button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;min-height:32px}
+.tag{font-size:14px;color:var(--acc);margin:0 0 8px;font-weight:600}
+.nv{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.nv button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;min-height:40px}
+.nv button[data-v]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details#rp{margin-top:24px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px 14px 14px}
+details#rp summary{cursor:pointer;padding:10px 0}
+details#rp summary h2{display:inline;margin:0}
+#rp .rr{display:grid;gap:8px;margin-top:8px}
+@media(min-width:640px){#rp .rr{grid-template-columns:1fr 1fr}}
+#rp select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+#rp label{font-size:14px;color:var(--mute)}
+#rg{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)!important}
+#ro{grid-template-columns:1fr;margin-top:10px}
+#ro button.on{border:2px solid var(--acc)}
+.rt{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:12 9;stroke-linecap:round;stroke-linejoin:round;opacity:.45;pointer-events:none}
+.rt.on{opacity:1;stroke-width:7}
+.rs{fill:var(--card);stroke:var(--ink);stroke-width:5;pointer-events:none}
+.re{fill:var(--ink);pointer-events:none}
+footer{margin-top:30px;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.rt.on{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-42}}}
+</style></head><body>
+<a class="skip" href="#map" id="sk"></a>
+<main>
+<header>
+ <div><h1 id="t"></h1><p class="sub" id="s"></p></div>
+ <div class="seg" id="lang" role="group" aria-label="Bahasa / Language / 语言">
+  <button data-l="bm" lang="ms">BM</button><button data-l="en" lang="en">EN</button><button data-l="zh" lang="zh">中文</button>
+ </div>
+</header>
+<input id="q" type="search" autocomplete="off" aria-controls="res">
+<ul id="res" aria-live="polite"></ul>
+<nav id="nav"></nav>
+<p class="intro" id="intro"></p>
+<div class="bar">
+ <div class="seg" id="view" role="group"><button data-w="3"></button><button data-w="2"></button></div>
+ <p class="note" id="pg"></p>
+</div>
+<p class="note" id="note" style="margin-top:10px"></p>
+<div class="map" id="map" tabindex="-1"></div>
+<p class="hint" id="hn"></p>
+<h2 id="hx"></h2><ul id="ex"></ul>
+<h2 id="hf"></h2><ul id="fa"></ul>
+<details id="rp">
+ <summary><h2 id="rh"></h2></summary>
+ <div class="rr">
+  <label><span id="lf"></span><select id="rf"></select></label>
+  <label><span id="lt"></span><select id="rt"></select></label>
+ </div>
+ <div class="nv"><button id="rg"></button><button id="rs"></button><button id="rc"></button></div>
+ <ul id="ro" aria-live="polite"></ul>
+</details>
+<footer>SULAM WIX2001, Universiti Malaya</footer>
+</main>
+<section id="sheet" hidden role="dialog" aria-labelledby="sth" tabindex="-1">
+ <div class="tb"><button id="sh"></button><button id="x"></button></div>
+ <div id="sc"></div>
+</section>
+<script>
+/* ---------- Interface text ---------- */
+const U={
+bm:{t:"Panduan Dalaman Muzium Negara",s:"Ketik pin untuk melihat maklumat pameran.",ex:"Pameran",fa:"Kemudahan",
+note:"Pelan ini ialah lukisan semula ringkas daripada pelan lantai rasmi. Kedudukan pin ialah anggaran.",
+n3:"Paparan 3D ialah ilustrasi AI berdasarkan pelan lantai rasmi, sebagai panduan sahaja. Kedudukan pin ialah anggaran.",
+cl:"Tutup",ab:"Tentang",ph:"Maklumat sejarah akan ditambah selepas disahkan oleh Muzium Negara.",aw:"Menunggu kandungan daripada muzium.",
+fd:"Kemudahan ini ditunjukkan pada pelan lantai rasmi.",tx:"Pameran",tf:"Kemudahan",ne:"Tiada pameran dilabel pada pelan ini.",
+dt:"Tarikh penting",rm:"Baca lagi",mv:"Tandakan sudah dilawati",vd:"Sudah dilawati",pv:"Sebelumnya",nx:"Seterusnya",
+pg:"Dilawati {a} daripada {b} pameran",sp:"Cari pameran atau kemudahan",no:"Tiada padanan.",rh:"Cari laluan",go:"Tunjuk laluan",sw:"Tukar",cr:"Kosongkan",
+fr:"Dari",to:"Ke",as:"Beberapa sambungan antara tingkat dan galeri dianggar daripada pelan. Sila sahkan di lokasi.",sm:"Pilih dua tempat yang berbeza.",
+sh:"Kongsi",cp:"Pautan disalin ✓",hn:"Leret ke kiri/kanan untuk melihat seluruh pelan.",sk:"Langkau ke pelan",
+v3:"Paparan 3D",v2:"Pelan",wk:"Wikipedia (EN)",st:"Mulai di {x}. ",wa:"Berjalan ke {x}.",up:"Naik",dn:"Turun",
+T:["Keluar dari {f} melalui pintu ke {t}.","{U} tangga ke {t}.","{U} tangga utama ke {t}.","Berjalan merentasi ruang tingkat satu ke {t}."]},
+en:{t:"Muzium Negara Indoor Guide",s:"Tap a pin to see exhibit information.",ex:"Exhibits",fa:"Facilities",
+note:"This map is a simplified redraw of the official floor plans. Pin positions are approximate.",
+n3:"The 3D view is an AI illustration based on the official floor plans, for orientation only. Pin positions are approximate.",
+cl:"Close",ab:"About",ph:"Historical details will be added once verified by Muzium Negara.",aw:"Awaiting content from the museum.",
+fd:"This facility is shown on the official floor plan.",tx:"Exhibit",tf:"Facility",ne:"No exhibits are labelled on this plan.",
+dt:"Key dates",rm:"Read more",mv:"Mark as visited",vd:"Visited",pv:"Previous",nx:"Next",
+pg:"Visited {a} of {b} exhibits",sp:"Search exhibits or facilities",no:"No matches.",rh:"Find a route",go:"Show route",sw:"Swap",cr:"Clear",
+fr:"From",to:"To",as:"Some links between floors and galleries are inferred from the plans. Please confirm on site.",sm:"Choose two different places.",
+sh:"Share",cp:"Link copied ✓",hn:"Swipe left/right to see the whole plan.",sk:"Skip to map",
+v3:"3D view",v2:"Plan",wk:"Wikipedia (EN)",st:"Start at {x}. ",wa:"Walk to {x}.",up:"up",dn:"down",
+T:["Leave {f} through the doorway into {t}.","Take the staircase {u} to {t}.","Take the main stairs {u} to {t}.","Walk across the first-floor landing to {t}."]},
+zh:{t:"国家博物馆室内导览",s:"点击标记查看展品信息。",ex:"展品",fa:"设施",
+note:"本地图根据官方平面图简化重绘，标记位置为大致位置。",
+n3:"3D 视图是根据官方平面图绘制的 AI 插图，仅供参考。标记位置为大致位置。",
+cl:"关闭",ab:"简介",ph:"历史资料待国家博物馆核实后补充。",aw:"等待博物馆提供内容。",
+fd:"此设施标示于官方平面图上。",tx:"展品",tf:"设施",ne:"此平面图上没有标示展品。",
+dt:"重要日期",rm:"延伸阅读",mv:"标记为已参观",vd:"已参观",pv:"上一个",nx:"下一个",
+pg:"已参观 {a}/{b} 件展品",sp:"搜索展品或设施",no:"没有符合的结果。",rh:"查找路线",go:"显示路线",sw:"对调",cr:"清除",
+fr:"起点",to:"终点",as:"部分楼层与展馆之间的连接是根据平面图推断的，请在现场确认。",sm:"请选择两个不同的地点。",
+sh:"分享",cp:"链接已复制 ✓",hn:"左右滑动查看完整平面图。",sk:"跳到地图",
+v3:"3D 视图",v2:"平面图",wk:"维基百科（中文）",st:"从{x}出发。",wa:"步行到{x}。",up:"上",dn:"下",
+T:["从{f}穿过门口进入{t}。","走楼梯{u}到{t}。","走主楼梯{u}到{t}。","穿过一楼走廊到{t}。"]}};
+
+/* ---------- Galleries and markers ----------
+   m: [x, y, abbr (0 = exhibit), BM name, EN name] in plan coordinates (1100 x 460).
+   p3: the same markers on the 3D picture, in the picture's own pixels (same order as m).
+   img: picture file, crop: its [x, y, width, height] in picture pixels, cy: walking line used to draw routes. */
+const G=[
+{id:"dewan",bm:"Dewan Tengah",en:"Central Hall",zh:"中央大厅",c:9,r:4,img:"img/dewan.webp",crop:[30,120,1290,610],cy:430,m:[
+[120,230,"T","Kaunter Tiket","Ticket Counter"],[230,40,"AV","Bilik AV","AV Room"],[700,35,"S","Tangga","Staircase"],[700,425,"S","Tangga","Staircase"],
+[55,410,"L","Lif","Lift"],[55,90,"S","Tangga Lingkar (Naik)","Spiral Stairs (Up)"],[950,230,"S","Tangga Utama (Naik)","Main Stairs (Up)"],
+[900,70,"S","Tangga (Turun)","Stairs (Down)"],[900,400,"S","Tangga (Turun)","Stairs (Down)"]],
+p3:[[345,400],[360,265],[880,180],[880,660],[195,600],[190,245],[1100,470],[1065,235],[1065,620]]},
+{id:"a",bm:"Galeri A",en:"Gallery A",zh:"A 展馆",c:11,r:6,img:"img/a.webp",crop:[70,195,1215,500],cy:530,m:[
+[147,164,0,"Hutan Khatulistiwa","Equatorial Forest"],[79,240,0,"Zaman Perm.","Zaman Perm. (as labelled)"],[440,140,0,"Jar Martaban","Martaban Jar"],
+[510,150,0,"Kubur dan Keranda","Burial and Coffin"],[477,258,0,"Diorama Rangka Perak Man dan Gua Cha","Perak Man Skeleton and Gua Cha Diorama"],[960,330,0,"Gua","Cave"],
+[55,63,"S","Tangga","Staircase"],[31,416,"DB","Bilik DB","DB Room"],[850,416,"AV","Bilik AV","AV Room"],[1040,195,"AC","Bilik Penyejuk Udara","Air Cool Room"]],
+p3:[[350,355],[205,465],[520,388],[705,388],[615,505],[1185,560],[220,250],[140,605],[1010,605],[1215,385]]},
+{id:"b",bm:"Galeri B",en:"Gallery B",zh:"B 展馆",c:11,r:6,img:"img/b.webp",crop:[30,175,1300,470],cy:490,m:[
+[144,50,0,"Diorama Mengaji","Quran Recitation Diorama"],[315,224,0,"Singgahsana","Throne"],[475,218,0,"Salasilah Kesultanan","Sultanate Genealogy"],
+[177,397,0,"Diorama Hologram","Hologram Diorama"],[691,415,0,"Diorama Candi Borobudur","Borobudur Temple Diorama"],
+[55,247,"AHU","AHU","AHU"],[40,150,"AV","AV","AV"],[1050,415,"AV","Bilik AV","AV Room"],[962,50,"S","Tangga","Staircase"],[1028,276,"S","Tangga Naik / Turun","Stairs Up / Down"]],
+p3:[[262,222],[450,395],[665,375],[185,540],[830,515],[163,395],[212,322],[1105,605],[1080,240],[1140,510]]},
+{id:"c",bm:"Galeri C",en:"Gallery C",zh:"C 展馆",c:11,r:6,img:"img/c.webp",crop:[10,160,1290,505],cy:375,m:[
+[105,136,0,"Perlayaran Portugis","Portuguese Voyages"],[58,215,0,"Kedatangan Portugis","Arrival of the Portuguese"],[132,176,0,"Peta Perlayaran","Voyage Map"],
+[641,199,0,"Melaka Bertukar Tangan","Malacca Changes Hands"],[768,195,0,"Gerbang Kota Kuala Kedah","Kota Kuala Kedah Gate"],
+[871,271,0,"Kedatangan Inggeris ke Pulau Pinang","British Arrival in Penang"],[1024,361,0,"Perjanjian Pangkor","Pangkor Treaty"],
+[784,384,0,"Kesan Kedatangan Kuasa Luar","Impact of Foreign Powers"],[598,285,0,"Bijih Timah","Tin Ore"],[398,260,0,"Ekonomi","Economy"],
+[438,295,0,"Kapal Korek","Tin Dredge"],[145,288,0,"Pendidikan","Education"],[92,387,0,"Pendudukan Jepun","Japanese Occupation"],
+[92,272,0,"Tokoh-Tokoh Pejuang Tanah Air","National Freedom Fighters"],
+[22,341,"X","Pintu Keluar","Exit"],[138,205,"R","Tanjakan (Turun)","Ramp (Down)"],[72,419,"St","Stor","Store"],
+[645,371,0,"Pokok Getah","Rubber Tree"],[151,75,"S","Tangga (Turun)","Staircase (Down)"],[1000,56,"S","Tangga (Turun)","Stairs (Down)"],[768,70,"AHU","AHU","AHU"]],
+p3:[[110,265],[130,335],[290,347],[660,345],[930,315],[1040,415],[1215,515],[940,555],[690,420],[480,410],[515,510],[330,410],[165,530],[200,425],[55,478],[225,385],[190,600],[810,490],[150,215],[1215,225],[920,222]]},
+{id:"d",bm:"Galeri D",en:"Gallery D",zh:"D 展馆",c:11,r:6,img:"img/d.webp",crop:[90,180,1150,465],cy:380,m:[
+[199,253,0,"Bilik Tayangan","Screening Room"],[951,65,"S","Tangga (Turun)","Staircase (Down)"],[302,65,"AHU","AHU","AHU"]],
+p3:[[265,395],[1150,255],[390,215]]}];
+
+/* Chinese names, keyed by the English name */
+const ZN={"Ticket Counter":"售票柜台","AV Room":"视听室","Staircase":"楼梯","Lift":"电梯","Spiral Stairs (Up)":"螺旋楼梯（上）","Main Stairs (Up)":"主楼梯（上）",
+"Stairs (Down)":"楼梯（下）","Equatorial Forest":"赤道雨林","Zaman Perm. (as labelled)":"Zaman Perm.（按标签）","Martaban Jar":"马达班陶瓮","Burial and Coffin":"墓葬与棺木",
+"Perak Man Skeleton and Gua Cha Diorama":"霹雳人骨骸与瓜查洞立体模型","Cave":"洞穴","DB Room":"配电室","Air Cool Room":"冷气机房",
+"Quran Recitation Diorama":"诵读古兰经立体模型","Throne":"御座","Sultanate Genealogy":"苏丹王朝世系","Hologram Diorama":"全息立体模型",
+"Borobudur Temple Diorama":"婆罗浮屠立体模型","AHU":"空气处理机房","AV":"视听室","Stairs Up / Down":"楼梯（上/下）",
+"Portuguese Voyages":"葡萄牙航海","Arrival of the Portuguese":"葡萄牙人的到来","Voyage Map":"航海地图","Malacca Changes Hands":"马六甲易手",
+"Kota Kuala Kedah Gate":"瓜拉吉打城堡城门","British Arrival in Penang":"英国人抵达槟城","Pangkor Treaty":"邦咯条约","Impact of Foreign Powers":"外国势力的影响",
+"Tin Ore":"锡矿石","Economy":"经济","Tin Dredge":"锡矿铁船","Education":"教育","Japanese Occupation":"日据时期","National Freedom Fighters":"国家独立斗士",
+"Exit":"出口","Ramp (Down)":"坡道（下）","Store":"储藏室","Rubber Tree":"橡胶树","Staircase (Down)":"楼梯（下）","Screening Room":"放映室"};
+
+/* Exhibit notes, keyed by English name: {en, bm, zh, d:[EN date, BM date, ZH date], w:[EN Wikipedia search, ZH Wikipedia search]}.
+   Sources: Wikipedia, Malay Mail, museum guides; to be verified by Muzium Negara. Chinese text should be checked by a Chinese reader. */
+const D={
+"Equatorial Forest":{en:"A tropical rainforest display, the setting for the early history told in Gallery A.",bm:"Paparan hutan hujan tropika, latar bagi sejarah awal yang diceritakan di Galeri A.",zh:"热带雨林展示，是 A 展馆所讲述的早期历史的背景。",d:["Prehistoric","Prasejarah","史前"],w:["Tropical rainforest","热带雨林"]},
+"Zaman Perm. (as labelled)":{en:"The label is abbreviated on the plan. Confirm the full name with the museum before publishing.",bm:"Label dipendekkan pada pelan. Sahkan nama penuh dengan muzium sebelum diterbitkan.",zh:"平面图上的标签为缩写，发布前请向博物馆确认全名。",d:["To confirm","Untuk disahkan","待确认"]},
+"Martaban Jar":{en:"Large glazed stoneware jars from the Martaban region of Myanmar, traded across Southeast Asia for storage and sometimes burials.",bm:"Tempayan seramik besar bersepuh dari kawasan Martaban, Myanmar, didagangkan di Asia Tenggara untuk simpanan dan kadangkala pengebumian.",zh:"来自缅甸马达班地区的大型釉面陶瓮，曾在东南亚各地交易，用于储物，有时也用于丧葬。",d:["Regional trade, pre-colonial","Perdagangan serantau, sebelum penjajahan","区域贸易，殖民时期以前"],w:["Martaban jar","马达班"]},
+"Burial and Coffin":{en:"Displays burial practices and coffins of early communities.",bm:"Memaparkan amalan pengebumian dan keranda masyarakat awal.",zh:"展示早期社群的丧葬习俗与棺木。",d:["Prehistoric","Prasejarah","史前"],w:["Prehistoric Malaysia","马来西亚史前史"]},
+"Perak Man Skeleton and Gua Cha Diorama":{en:"Perak Man is a skeleton about 11,000 years old, found in 1991 at Gua Gunung Runtuh, Lenggong. Gua Cha is a cave site in Kelantan with prehistoric burials.",bm:"Perak Man ialah rangka berusia kira-kira 11,000 tahun, ditemui pada 1991 di Gua Gunung Runtuh, Lenggong. Gua Cha ialah tapak gua di Kelantan dengan kubur prasejarah.",zh:"霹雳人是一具约 11,000 年前的骨骸，1991 年在玲珑的 Gua Gunung Runtuh 洞穴出土。瓜查洞（Gua Cha）是吉兰丹的一处洞穴遗址，有史前墓葬。",d:["c. 11,000 years ago; found 1991","Kira-kira 11,000 tahun dahulu; ditemui 1991","约 11,000 年前；1991 年发现"],w:["Perak Man","霹雳人"]},
+"Cave":{en:"A cave setting showing the shelters early people used for living and burial.",bm:"Suasana gua yang menunjukkan tempat berlindung manusia awal untuk tinggal dan mengebumikan si mati.",zh:"洞穴场景，展示早期人类用来居住和埋葬死者的庇护所。",d:["Prehistoric","Prasejarah","史前"],w:["Lenggong Valley","玲珑谷"]},
+"Quran Recitation Diorama":{en:"A scene of Quran lessons, showing how Islamic learning took root in Malay society.",bm:"Babak pengajian Al-Quran yang menunjukkan bagaimana pembelajaran Islam berakar dalam masyarakat Melayu.",zh:"学习古兰经的场景，展示伊斯兰学问如何在马来社会扎根。",d:["Malay kingdoms period","Zaman kerajaan Melayu","马来王国时期"],w:["Islam in Malaysia","马来西亚伊斯兰教"]},
+"Throne":{en:"A royal throne display, a symbol of authority in the Malay sultanates.",bm:"Paparan singgahsana diraja, lambang kuasa dalam kesultanan Melayu.",zh:"皇家御座展示，是马来苏丹王朝权力的象征。",d:["Malay sultanate era","Zaman kesultanan Melayu","马来苏丹王朝时期"],w:["Malacca Sultanate","马六甲苏丹王朝"]},
+"Sultanate Genealogy":{en:"A family-tree display tracing the lineages of Malay rulers.",bm:"Paparan salasilah yang menjejak keturunan pemerintah Melayu.",zh:"追溯马来统治者血脉的世系图展示。",d:["Melaka Sultanate, c. 1400-1511","Kesultanan Melaka, kira-kira 1400-1511","马六甲苏丹王朝，约 1400–1511 年"],w:["Malacca Sultanate","马六甲苏丹王朝"]},
+"Hologram Diorama":{en:"A hologram-based diorama. Confirm its topic with the museum.",bm:"Diorama berasaskan hologram. Sahkan topiknya dengan muzium.",zh:"以全息影像呈现的立体模型。请向博物馆确认其主题。",d:["To confirm","Untuk disahkan","待确认"]},
+"Borobudur Temple Diorama":{en:"A model of Borobudur, the 9th-century Buddhist monument in Central Java, showing the Hindu-Buddhist heritage of the region.",bm:"Model Borobudur, monumen Buddha abad ke-9 di Jawa Tengah, yang menunjukkan warisan Hindu-Buddha di rantau ini.",zh:"婆罗浮屠模型。婆罗浮屠是中爪哇的 9 世纪佛教建筑，展现本区域的印度教与佛教遗产。",d:["9th century","Abad ke-9","9 世纪"],w:["Borobudur","婆罗浮屠"]},
+"Portuguese Voyages":{en:"Traces the Portuguese sea routes to Asia that led them to Melaka.",bm:"Menjejak laluan laut Portugis ke Asia yang membawa mereka ke Melaka.",zh:"追溯葡萄牙人前往亚洲、最终抵达马六甲的海上航线。",d:["Early 16th century","Awal abad ke-16","16 世纪初"],w:["Portuguese Malacca","葡属马六甲"]},
+"Arrival of the Portuguese":{en:"In 1511 a Portuguese fleet under Afonso de Albuquerque captured Melaka, beginning European colonial rule in the Malay world.",bm:"Pada 1511 armada Portugis di bawah Afonso de Albuquerque menawan Melaka, memulakan pemerintahan penjajah Eropah di dunia Melayu.",zh:"1511 年，阿丰索·德·阿尔布克尔克率领的葡萄牙舰队攻占马六甲，开启了欧洲在马来世界的殖民统治。",d:["1511","1511","1511 年"],w:["Capture of Malacca (1511)","马六甲战役"]},
+"Voyage Map":{en:"A map of the sea routes European ships used to reach the Malay Archipelago.",bm:"Peta laluan laut yang digunakan kapal Eropah untuk sampai ke Kepulauan Melayu.",zh:"欧洲船只前往马来群岛所用海上航线的地图。",d:["16th-17th century","Abad ke-16 hingga ke-17","16–17 世纪"],w:["Age of Discovery","地理大发现"]},
+"Malacca Changes Hands":{en:"Melaka passed from the Portuguese to the Dutch in 1641, then to the British under the 1824 Anglo-Dutch Treaty.",bm:"Melaka berpindah daripada Portugis kepada Belanda pada 1641, kemudian kepada British menerusi Perjanjian Inggeris-Belanda 1824.",zh:"马六甲于 1641 年由葡萄牙人转入荷兰人手中，后来根据 1824 年《英荷条约》归英国所有。",d:["1511, 1641, 1824","1511, 1641, 1824","1511 年、1641 年、1824 年"],w:["Dutch Malacca","荷属马六甲"]},
+"Kota Kuala Kedah Gate":{en:"The gate of the old fort at the mouth of the Kedah River, which guarded the kingdom until Siam invaded in 1821.",bm:"Pintu kota lama di muara Sungai Kedah yang mengawal kerajaan sehingga Siam menyerang pada 1821.",zh:"吉打河口旧城堡的城门，守护吉打王国，直到 1821 年暹罗入侵。",d:["Siamese invasion, 1821","Serangan Siam, 1821","暹罗入侵，1821 年"],w:["Kota Kuala Kedah","瓜拉吉打"]},
+"British Arrival in Penang":{en:"Francis Light took possession of Penang for the East India Company in 1786, beginning the British presence in the peninsula.",bm:"Francis Light mengambil alih Pulau Pinang bagi Syarikat Hindia Timur pada 1786, permulaan kehadiran British di semenanjung.",zh:"1786 年，弗朗西斯·莱特代表英国东印度公司取得槟城，英国势力自此进入马来半岛。",d:["1786","1786","1786 年"],w:["Francis Light","弗朗西斯·莱特"]},
+"Pangkor Treaty":{en:"The 1874 agreement over the Perak succession that let Britain place a Resident in Perak, opening indirect rule in the Malay states. The treaty table is displayed in Gallery C.",bm:"Perjanjian 1874 mengenai penggantian takhta Perak yang membolehkan British menempatkan Residen di Perak, membuka pemerintahan tidak langsung di negeri Melayu. Meja perjanjian dipamerkan di Galeri C.",zh:"1874 年关于霹雳王位继承的协议，让英国得以在霹雳派驻参政司，开启了对马来各邦的间接统治。签约桌陈列于 C 展馆。",d:["20 January 1874","20 Januari 1874","1874 年 1 月 20 日"],w:["Pangkor Treaty of 1874","邦咯条约"]},
+"Impact of Foreign Powers":{en:"Explores how foreign rule reshaped politics, trade and society in the Malay states.",bm:"Meneroka bagaimana pemerintahan asing mengubah politik, perdagangan dan masyarakat di negeri Melayu.",zh:"探讨外国统治如何改变马来各邦的政治、贸易与社会。",d:["16th-20th century","Abad ke-16 hingga ke-20","16–20 世纪"],w:["British Malaya","英属马来亚"]},
+"Tin Ore":{en:"Tin from the Kinta Valley and elsewhere drove the colonial economy and drew in large numbers of workers.",bm:"Bijih timah dari Lembah Kinta dan tempat lain menggerakkan ekonomi penjajah dan menarik ramai pekerja.",zh:"来自近打谷等地的锡矿推动了殖民经济，并吸引了大量劳工。",d:["19th-20th century","Abad ke-19 hingga ke-20","19–20 世纪"],w:["Tin mining in Malaysia","马来西亚锡矿业"]},
+"Economy":{en:"Shows the colonial economy built on tin and rubber exports.",bm:"Menunjukkan ekonomi penjajah yang bergantung pada eksport bijih timah dan getah.",zh:"展示以锡和橡胶出口为基础的殖民经济。",d:["19th-20th century","Abad ke-19 hingga ke-20","19–20 世纪"],w:["Economic history of Malaysia","马来西亚经济"]},
+"Tin Dredge":{en:"Dredges scooped tin-bearing ground by machine, replacing earlier hand and gravel-pump mining from the early 1900s.",bm:"Kapal korek menggali tanah berbijih timah secara mesin, menggantikan perlombongan tangan dan pam kelikir dari awal 1900-an.",zh:"铁船以机械挖掘含锡的土地，自 20 世纪初起取代了早期的人工和砂泵开采。",d:["From 1912","Sejak 1912","1912 年起"],w:["Tin dredge","锡矿铁船"]},
+"Education":{en:"Looks at schooling under colonial rule, including Malay, English, Chinese and Tamil schools.",bm:"Melihat pendidikan di bawah pemerintahan penjajah, termasuk sekolah Melayu, Inggeris, Cina dan Tamil.",zh:"介绍殖民统治下的学校教育，包括马来文、英文、华文和淡米尔文学校。",d:["19th-20th century","Abad ke-19 hingga ke-20","19–20 世纪"],w:["Education in Malaysia","马来西亚教育"]},
+"Japanese Occupation":{en:"Japan invaded Malaya on 8 December 1941 and ruled until 1945, a time of hardship and changing political ideas.",bm:"Jepun menyerang Tanah Melayu pada 8 Disember 1941 dan memerintah hingga 1945, zaman kesusahan dan perubahan fikiran politik.",zh:"日本于 1941 年 12 月 8 日入侵马来亚，统治至 1945 年，那是一段艰苦且政治思想转变的时期。",d:["1941-1945","1941-1945","1941–1945 年"],w:["Japanese occupation of Malaya","日占马来亚"]},
+"National Freedom Fighters":{en:"Honours leaders and ordinary people who resisted colonial rule and worked towards independence.",bm:"Menghormati pemimpin dan rakyat biasa yang menentang penjajahan dan berjuang untuk kemerdekaan.",zh:"纪念反抗殖民统治、为独立而奋斗的领袖和普通民众。",d:["Up to 1957","Hingga 1957","至 1957 年"],w:["Independence of Malaya","马来亚独立"]},
+"Rubber Tree":{en:"Rubber, planted widely from the early 1900s, became a major export alongside tin.",bm:"Getah, ditanam secara meluas dari awal 1900-an, menjadi eksport utama bersama bijih timah.",zh:"橡胶自 20 世纪初起被广泛种植，与锡一同成为主要出口产品。",d:["Early 20th century","Awal abad ke-20","20 世纪初"],w:["Malaysian rubber industry","马来西亚橡胶"]}};
+
+/* Gallery introductions */
+const GI={
+dewan:{en:"Central Hall: ticket counter, stairs and lift connect the museum levels. The building was completed in 1963, with traditional Malay architecture in the lobby.",bm:"Dewan Tengah: kaunter tiket, tangga dan lif menghubungkan tingkat muzium. Bangunan siap pada 1963, dengan seni bina Melayu tradisional di lobi.",zh:"中央大厅：售票柜台、楼梯和电梯连接博物馆各楼层。大楼于 1963 年落成，大堂采用传统马来建筑风格。"},
+a:{en:"Early History: from the formation of the earth’s crust to the first communities of Malaysia.",bm:"Sejarah Awal: daripada pembentukan kerak bumi hingga komuniti pertama di Malaysia.",zh:"早期历史：从地壳形成到马来西亚最早的社群。"},
+b:{en:"Malay Kingdoms: the early Malay kingdoms, centred on the Melaka Sultanate of the 15th century.",bm:"Kerajaan Melayu: kerajaan Melayu awal, berpusat pada Kesultanan Melaka abad ke-15.",zh:"马来王国：早期马来王国，以 15 世纪的马六甲苏丹王朝为中心。"},
+c:{en:"Colonial Era: from the Portuguese conquest of Melaka in 1511 through Dutch, British and Japanese rule.",bm:"Era Kolonial: daripada penaklukan Melaka oleh Portugis pada 1511 hingga pemerintahan Belanda, British dan Jepun.",zh:"殖民时代：从 1511 年葡萄牙人攻占马六甲，到荷兰、英国和日本的统治。"},
+d:{en:"Malaysia Today: the struggle for independence and the nation after 1957, including the original Federation of Malaya flag.",bm:"Malaysia Kini: perjuangan kemerdekaan dan negara selepas 1957, termasuk bendera asal Persekutuan Tanah Melayu.",zh:"今日马来西亚：独立斗争与 1957 年后的国家，包括最初的马来亚联合邦国旗。"}};
+
+/* ---------- Routing ----------
+   Each link joins two galleries: a/b gallery ids, pa/pb points on the plan, qa/qb the same points on the 3D pictures.
+   ty: 0 doorway, 1 staircase (a is lower), 2 main stairs, 3 first-floor landing. inf: 1 when inferred from the plans.
+   Links are inferred from matching stairs, lifts and edges on the plans (A+C share stair position; B+D are mirrored). Confirm on site. */
+const LK=[
+{a:"b",pa:[1060,230],qa:[1205,510],b:"dewan",pb:[20,230],qb:[485,165],ty:0,inf:1},
+{a:"dewan",pa:[1075,230],qa:[485,700],b:"a",pb:[20,230],qb:[95,430],ty:0,inf:1},
+{a:"a",pa:[55,63],qa:[220,250],b:"c",pb:[151,75],qb:[150,215],ty:1,inf:0},
+{a:"b",pa:[962,50],qa:[1080,240],b:"d",pb:[951,65],qb:[1150,255],ty:1,inf:0},
+{a:"dewan",pa:[950,230],qa:[1100,470],b:"c",pb:[22,341],qb:[55,478],ty:2,inf:1},
+{a:"c",pa:[22,341],qa:[55,478],b:"d",pb:[1060,230],qb:[1200,420],ty:3,inf:1}];
+
+/* ---------- State ---------- */
+const $=i=>document.getElementById(i), gal=id=>G.find(x=>x.id==id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(x){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(x){}}};
+const nl=(navigator.language||"").toLowerCase();
+let L=store.get("mnl",nl.startsWith("zh")?"zh":nl.startsWith("en")?"en":"bm");
+if(!U[L])L="bm";
+let VW=store.get("mnw","3"), cur="a", open=-1, R=null, ri=0, ret=null;
+let VS={};try{VS=JSON.parse(store.get("mnv","{}"))}catch(x){}
+const w=()=>U[L];
+const nm=m=>L=="bm"?m[3]:L=="en"?m[4]:(ZN[m[4]]||m[4]);
+const gn=id=>gal(id)[L];
+const txt=o=>o?o[L]||o.en:"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TOTAL=G.reduce((a,x)=>a+x.m.filter(y=>y[2]===0).length,0);
+function tv(k){VS[k]=!VS[k];store.set("mnv",JSON.stringify(VS));show(open)}
+
+/* ---------- Routing ---------- */
+const path=(a,b,cy)=>{const p=[a,[a[0],cy],[b[0],cy],b];return p.filter((q,k)=>!k||q[0]!=p[k-1][0]||q[1]!=p[k-1][1])};
+function plan(f,t){
+ const dist={},prev={},todo=G.map(g=>g.id);todo.forEach(k=>dist[k]=1e9);dist[f[0]]=0;
+ while(todo.length){todo.sort((x,y)=>dist[x]-dist[y]);const u=todo.shift();if(u==t[0])break;
+  LK.forEach(e=>[["a","b"],["b","a"]].forEach(([i,j])=>{const d=dist[u]+(e.inf?1.5:1);if(e[i]==u&&d<dist[e[j]]){dist[e[j]]=d;prev[e[j]]=[u,e,i]}}))}
+ const eds=[];let c=t[0];while(c!=f[0]){const p=prev[c];if(!p)return null;eds.unshift(p);c=p[0]}
+ const sg=gal(f[0]),dg=gal(t[0]),sm=sg.m[f[1]],dm=dg.m[t[1]],st=[];
+ let c2=[sm[0],sm[1]],c3=sg.p3[f[1]];
+ eds.forEach(([u,e,i],n)=>{const j=i=="a"?"b":"a",g=gal(u);
+  st.push({g:u,p2:path(c2,e["p"+i],230),p3:path(c3,e["q"+i],g.cy),ty:e.ty,up:i=="a",f:u,t:e[j],inf:e.inf,sm:n?0:sm});
+  c2=e["p"+j];c3=e["q"+j]});
+ st.push({g:t[0],p2:path(c2,[dm[0],dm[1]],230),p3:path(c3,dg.p3[t[1]],dg.cy),ty:-1,dm:dm,inf:0,sm:eds.length?0:sm});
+ return st}
+function stext(s){const u=w();
+ return (s.sm?u.st.replace("{x}",nm(s.sm)):"")+
+  (s.ty>=0?u.T[s.ty].replace("{t}",gn(s.t)).replace("{f}",gn(s.f)).replace("{u}",s.up?u.up:u.dn).replace("{U}",s.up?u.up:u.dn):"")+
+  (s.dm?u.wa.replace("{x}",nm(s.dm)):"")}
+function rlist(){const u=w();
+ $("ro").innerHTML=R==="same"?`<li class="note">${u.sm}</li>`:!R?"":
+  R.map((s,k)=>`<li><button data-r="${k}" class="${k==ri?"on":""}"><b>${k+1}.</b> ${esc(gn(s.g))}${L=="zh"?"：":": "}${esc(stext(s))}</button></li>`).join("")+
+  (R.some(s=>s.inf)?`<li class="note">${u.as}</li>`:"")}
+function rsvg(){if(!Array.isArray(R))return "";let s="";
+ R.forEach((t,k)=>{if(t.g!=cur)return;const pts=VW=="3"?t.p3:t.p2,a=pts[0],b=pts[pts.length-1],r=VW=="3"?11:12;
+  s+=`<polyline class="rt${k==ri?" on":""}" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+  if(k==0)s+=`<circle class="rs" cx="${a[0]}" cy="${a[1]}" r="${r}"/>`;
+  if(k==R.length-1)s+=`<circle class="re" cx="${b[0]}" cy="${b[1]}" r="${r}"/>`});return s}
+function fillSel(){const o=G.map(g=>`<optgroup label="${esc(g[L])}">`+g.m.map((m,i)=>m[2]===0||m[2]=="T"?`<option value="${g.id}:${i}">${esc(nm(m))}</option>`:"").join("")+"</optgroup>").join("");
+ [$("rf"),$("rt")].forEach(s=>{const v=s.value;s.innerHTML=o;if(v)s.value=v})}
+function route(){const a=$("rf").value.split(":"),b=$("rt").value.split(":");
+ if($("rf").value==$("rt").value){R="same";rlist();draw();return}
+ R=plan([a[0],+a[1]],[b[0],+b[1]]);ri=0;
+ if(Array.isArray(R)){cur=R[0].g;open=-1;$("sheet").hidden=true;history.replaceState(null,"","#"+cur)}
+ rlist();draw();if(Array.isArray(R)){centre(rpt(0));$("nav").scrollIntoView({block:"start",behavior:"smooth"})}}
+const rpt=k=>{const s=R[k],p=VW=="3"?s.p3:s.p2;return p[0]};
+function rstep(k){ri=k;cur=R[k].g;history.replaceState(null,"","#"+cur);rlist();draw();centre(rpt(k));$("nav").scrollIntoView({block:"start",behavior:"smooth"})}
+function swap(){const v=$("rf").value;$("rf").value=$("rt").value;$("rt").value=v;if(R)route()}
+function clr(){R=null;rlist();draw()}
+
+/* Scroll the map sideways so a point is visible on narrow screens */
+function centre(pt){const m=$("map"),g=gal(cur);if(!pt||m.scrollWidth<=m.clientWidth)return;
+ const [x0,,cw]=VW=="3"?g.crop:[0,0,1100];m.scrollLeft=(pt[0]-x0)/cw*m.scrollWidth-m.clientWidth/2}
+const ppos=i=>{const g=gal(cur);return VW=="3"?g.p3[i]:g.m[i]};
+/* ---------- Drawing ---------- */
+function pinsvg(g,three){let n=0,s="";
+ g.m.forEach((m,i)=>{const e=m[2]===0,k=e?++n:m[2],[x,y]=three?g.p3[i]:m,r=three?19:24,h=three?17:22;
+  s+=`<g class="pin${i==open?" sel":""}${VS[g.id+":"+i]?" v":""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc((e?k+". ":"")+nm(m))}">`+
+   (e?`<circle class="b" cx="${x}" cy="${y}" r="${r}"/>`:`<rect class="f" x="${x-h}" y="${y-h}" width="${h*2}" height="${h*2}" rx="8"/>`)+
+   `<text x="${x}" y="${y}" dy=".35em">${k}</text></g>`});return s}
+function draw(){
+ const u=w(),g=gal(cur),three=VW=="3";
+ document.documentElement.lang=L=="bm"?"ms":L;document.title=u.t;
+ $("t").textContent=u.t;$("s").textContent=u.s;$("x").textContent=u.cl;$("sh").textContent=u.sh;$("sk").textContent=u.sk;
+ $("q").placeholder=u.sp;$("q").setAttribute("aria-label",u.sp);$("hn").textContent=u.hn;
+ $("note").textContent=three?u.n3:u.note;$("intro").textContent=txt(GI[cur]);
+ $("pg").textContent=u.pg.replace("{a}",Object.values(VS).filter(Boolean).length).replace("{b}",TOTAL);
+ document.querySelectorAll("#lang button").forEach(b=>{b.className=b.dataset.l==L?"on":"";b.setAttribute("aria-pressed",b.dataset.l==L)});
+ document.querySelectorAll("#view button").forEach(b=>{b.textContent=b.dataset.w=="3"?u.v3:u.v2;b.className=b.dataset.w==VW?"on":"";b.setAttribute("aria-pressed",b.dataset.w==VW)});
+ $("view").setAttribute("aria-label",u.v3+" / "+u.v2);
+ $("nav").setAttribute("aria-label",u.ex);
+ $("nav").innerHTML=G.map(x=>`<button data-g="${x.id}" class="${x.id==cur?"on":""}"${x.id==cur?' aria-current="page"':""}>${esc(x[L])}</button>`).join("");
+ let s;
+ if(three){const [x0,y0,cw,ch]=g.crop;
+  s=`<svg viewBox="${x0} ${y0} ${cw} ${ch}" role="img" aria-label="${esc(g[L]+" · "+u.v3)}"><image href="${g.img}" x="${x0}" y="${y0}" width="${cw}" height="${ch}"/>`;
+ }else{
+  s=`<svg viewBox="0 0 1100 460" role="img" aria-label="${esc(g[L]+" · "+u.v2)}"><rect class="fl" x="20" y="20" width="1060" height="420" rx="8"/>`;
+  for(let i=1;i<g.c;i++){const x=20+1060*i/g.c;s+=`<line class="gr" x1="${x}" y1="20" x2="${x}" y2="440"/>`}
+  for(let i=1;i<g.r;i++){const y=20+420*i/g.r;s+=`<line class="gr" x1="20" y1="${y}" x2="1080" y2="${y}"/>`}
+ }
+ $("map").className="map"+(three?" v3":"");
+ $("map").innerHTML=s+rsvg()+pinsvg(g,three)+"</svg>";
+ let n=0,ex="",fa="";
+ g.m.forEach((m,i)=>{const e=m[2]===0,k=e?++n:m[2];
+  const li=`<li><button data-i="${i}"><span class="n${e?"":" fc"}" aria-hidden="true">${k}</span>${esc(nm(m))}${e&&VS[cur+":"+i]?`<span class="ok" title="${u.vd}">✓<span class="skip">${u.vd}</span></span>`:""}</button></li>`;
+  if(e)ex+=li;else fa+=li});
+ $("hx").textContent=u.ex;$("hf").textContent=u.fa;
+ $("ex").innerHTML=ex||`<li class="note">${u.ne}</li>`;$("fa").innerHTML=fa;
+ $("rh").textContent=u.rh;$("rg").textContent=u.go;$("rs").textContent=u.sw;$("rc").textContent=u.cr;$("lf").textContent=u.fr;$("lt").textContent=u.to;
+ fillSel();rlist();search();
+}
+function show(i){
+ const g=gal(cur),m=g.m[i],u=w(),e=m[2]===0;open=i;
+ const d=D[m[4]],ix=g.m.map((x,k)=>x[2]===0?k:-1).filter(k=>k>=0),p=ix.indexOf(i),key=cur+":"+i,li=L=="bm"?1:L=="en"?0:2;
+ let h=`<p class="tag">${e?u.tx:u.tf} · ${esc(g[L])}</p><h3 id="sth">${esc(nm(m))}</h3>`;
+ if(e){h+=`<h4>${u.ab}</h4><p>${esc(d?txt(d):u.ph)}</p><h4>${u.dt}</h4><p>${esc(d?d.d[li]:u.aw)}</p>`;
+  if(d&&d.w){const zh=L=="zh";h+=`<h4>${u.rm}</h4><p><a href="https://${zh?"zh":"en"}.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(d.w[zh?1:0])}" target="_blank" rel="noopener">${u.wk}</a></p>`}
+  h+=`<div class="nv"><button data-v="${key}" aria-pressed="${!!VS[key]}">${VS[key]?u.vd+" ✓":u.mv}</button>`+
+   (p>0?`<button data-i="${ix[p-1]}">← ${u.pv}</button>`:"")+(p<ix.length-1?`<button data-i="${ix[p+1]}">${u.nx} →</button>`:"")+`</div>`}
+ else h+=`<p>${u.fd}</p>`;
+ $("sc").innerHTML=h;
+ const was=!$("sheet").hidden;if(!was)ret=document.activeElement;
+ $("sheet").hidden=false;history.replaceState(null,"","#"+cur+"/"+i);draw();
+ $("sheet").scrollTop=0;$("sheet").focus({preventScroll:true});centre(ppos(i));
+}
+function hide(){if($("sheet").hidden)return;open=-1;$("sheet").hidden=true;history.replaceState(null,"","#"+cur);draw();
+ if(ret&&document.contains(ret))ret.focus();ret=null}
+function go(id){cur=id;open=-1;$("sheet").hidden=true;history.replaceState(null,"","#"+id);draw()}
+function share(){const url=location.href,u=w();
+ const copy=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{$("sh").textContent=u.cp;setTimeout(()=>$("sh").textContent=w().sh,2000)}).catch(()=>{})};
+ if(navigator.share)navigator.share({title:$("sth").textContent+" · "+u.t,url}).catch(e=>{if(e.name!="AbortError")copy()});else copy()}
+function search(){const t=$("q").value.trim().toLowerCase(),r=[];
+ if(t)G.forEach(g=>g.m.forEach((m,i)=>{
+  if((m[3]+" "+m[4]+" "+(ZN[m[4]]||"")).toLowerCase().includes(t))
+   r.push([m[2]===0?0:1,`<li><button data-s="${g.id}:${i}"><span class="n${m[2]===0?"":" fc"}" aria-hidden="true">${g.id=="dewan"?"DT":g.id.toUpperCase()}</span><span>${esc(nm(m))}<br><span class="where">${esc(g[L])}</span></span></button></li>`])}));
+ r.sort((a,b)=>a[0]-b[0]);
+ $("res").innerHTML=r.slice(0,8).map(x=>x[1]).join("")||(t?`<li class="note">${w().no}</li>`:"")}
+
+/* ---------- Events ---------- */
+document.addEventListener("click",e=>{
+ const c=s=>e.target.closest(s);let el;
+ if(el=c("[data-l]")){L=el.dataset.l;store.set("mnl",L);open>=0?show(open):draw()}
+ else if(el=c("[data-w]")){VW=el.dataset.w;store.set("mnw",VW);draw()}
+ else if(el=c("[data-g]"))go(el.dataset.g);
+ else if(el=c("[data-v]"))tv(el.dataset.v);
+ else if(el=c("[data-i]"))show(+el.dataset.i);
+ else if(el=c("[data-r]"))rstep(+el.dataset.r);
+ else if(el=c("[data-s]")){const a=el.dataset.s.split(":");cur=a[0];$("q").value="";$("res").innerHTML="";show(+a[1]);$("nav").scrollIntoView({block:"start",behavior:"smooth"})}
+ else if(e.target.id=="x")hide();
+ else if(e.target.id=="sh")share();
+ else if(e.target.id=="rg")route();
+ else if(e.target.id=="rs")swap();
+ else if(e.target.id=="rc")clr();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key=="Escape")hide();
+ if((e.key=="Enter"||e.key==" ")&&e.target.dataset&&e.target.dataset.i&&e.target.tagName=="g"){e.preventDefault();show(+e.target.dataset.i)}});
+$("q").addEventListener("input",search);
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).split("/"),g=gal(h[0]);if(!g)return;
+ const i=+h[1];if(h.length>1&&g.m[i]){cur=g.id;show(i)}else if(g.id!=cur||open>=0)go(g.id)}
+addEventListener("hashchange",fromHash);
+fillSel();$("rf").value="a:3";$("rt").value="b:1";
+draw();fromHash();
+</script></body></html>
