@@ -9,9 +9,9 @@
 <meta property="og:title" content="Muzium Negara Indoor Guide">
 <meta property="og:description" content="3D gallery views, floor plans, exhibit notes and routes for Muzium Negara. BM · EN · 中文">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/dewan.webp">
+<meta property="og:image" content="dewan.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312312f'/%3E%3Ccircle cx='16' cy='13' r='7' fill='%23e0b04f'/%3E%3Cpath d='M16 29l-6-10h12z' fill='%23e0b04f'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/a.webp">
+<link rel="preload" as="image" href="a.webp">
 <style>
 :root{--bg:#eef3f1;--card:#fff;--ink:#12312f;--mute:#4d6b68;--line:#c5d6d2;--floor:#f8fbfa;--wall:#12312f;--acc:#8a6216;--accT:#fff;--fac:#d3e0dd;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c1b;--card:#162a28;--ink:#e4efec;--mute:#9bb8b3;--line:#2c4744;--floor:#12211f;--wall:#7fb5ac;--acc:#e0b04f;--accT:#1b1405;--fac:#26403d;color-scheme:dark}}
@@ -174,22 +174,22 @@ T:["从{f}穿过门口进入{t}。","走楼梯{u}到{t}。","走主楼梯{u}到{
    p3: the same markers on the 3D picture, in the picture's own pixels (same order as m).
    img: picture file, crop: its [x, y, width, height] in picture pixels, cy: walking line used to draw routes. */
 const G=[
-{id:"dewan",bm:"Dewan Tengah",en:"Central Hall",zh:"中央大厅",c:9,r:4,img:"img/dewan.webp",crop:[30,120,1290,610],cy:430,m:[
+{id:"dewan",bm:"Dewan Tengah",en:"Central Hall",zh:"中央大厅",c:9,r:4,img:"dewan.webp",crop:[30,120,1290,610],cy:430,m:[
 [120,230,"T","Kaunter Tiket","Ticket Counter"],[230,40,"AV","Bilik AV","AV Room"],[700,35,"S","Tangga","Staircase"],[700,425,"S","Tangga","Staircase"],
 [55,410,"L","Lif","Lift"],[55,90,"S","Tangga Lingkar (Naik)","Spiral Stairs (Up)"],[950,230,"S","Tangga Utama (Naik)","Main Stairs (Up)"],
 [900,70,"S","Tangga (Turun)","Stairs (Down)"],[900,400,"S","Tangga (Turun)","Stairs (Down)"]],
 p3:[[345,400],[360,265],[880,180],[880,660],[195,600],[190,245],[1100,470],[1065,235],[1065,620]]},
-{id:"a",bm:"Galeri A",en:"Gallery A",zh:"A 展馆",c:11,r:6,img:"img/a.webp",crop:[70,195,1215,500],cy:530,m:[
+{id:"a",bm:"Galeri A",en:"Gallery A",zh:"A 展馆",c:11,r:6,img:"a.webp",crop:[70,195,1215,500],cy:530,m:[
 [147,164,0,"Hutan Khatulistiwa","Equatorial Forest"],[79,240,0,"Zaman Perm.","Zaman Perm. (as labelled)"],[440,140,0,"Jar Martaban","Martaban Jar"],
 [510,150,0,"Kubur dan Keranda","Burial and Coffin"],[477,258,0,"Diorama Rangka Perak Man dan Gua Cha","Perak Man Skeleton and Gua Cha Diorama"],[960,330,0,"Gua","Cave"],
 [55,63,"S","Tangga","Staircase"],[31,416,"DB","Bilik DB","DB Room"],[850,416,"AV","Bilik AV","AV Room"],[1040,195,"AC","Bilik Penyejuk Udara","Air Cool Room"]],
 p3:[[350,355],[205,465],[520,388],[705,388],[615,505],[1185,560],[220,250],[140,605],[1010,605],[1215,385]]},
-{id:"b",bm:"Galeri B",en:"Gallery B",zh:"B 展馆",c:11,r:6,img:"img/b.webp",crop:[30,175,1300,470],cy:490,m:[
+{id:"b",bm:"Galeri B",en:"Gallery B",zh:"B 展馆",c:11,r:6,img:"b.webp",crop:[30,175,1300,470],cy:490,m:[
 [144,50,0,"Diorama Mengaji","Quran Recitation Diorama"],[315,224,0,"Singgahsana","Throne"],[475,218,0,"Salasilah Kesultanan","Sultanate Genealogy"],
 [177,397,0,"Diorama Hologram","Hologram Diorama"],[691,415,0,"Diorama Candi Borobudur","Borobudur Temple Diorama"],
 [55,247,"AHU","AHU","AHU"],[40,150,"AV","AV","AV"],[1050,415,"AV","Bilik AV","AV Room"],[962,50,"S","Tangga","Staircase"],[1028,276,"S","Tangga Naik / Turun","Stairs Up / Down"]],
 p3:[[262,222],[450,395],[665,375],[185,540],[830,515],[163,395],[212,322],[1105,605],[1080,240],[1140,510]]},
-{id:"c",bm:"Galeri C",en:"Gallery C",zh:"C 展馆",c:11,r:6,img:"img/c.webp",crop:[10,160,1290,505],cy:375,m:[
+{id:"c",bm:"Galeri C",en:"Gallery C",zh:"C 展馆",c:11,r:6,img:"c.webp",crop:[10,160,1290,505],cy:375,m:[
 [105,136,0,"Perlayaran Portugis","Portuguese Voyages"],[58,215,0,"Kedatangan Portugis","Arrival of the Portuguese"],[132,176,0,"Peta Perlayaran","Voyage Map"],
 [641,199,0,"Melaka Bertukar Tangan","Malacca Changes Hands"],[768,195,0,"Gerbang Kota Kuala Kedah","Kota Kuala Kedah Gate"],
 [871,271,0,"Kedatangan Inggeris ke Pulau Pinang","British Arrival in Penang"],[1024,361,0,"Perjanjian Pangkor","Pangkor Treaty"],
@@ -199,7 +199,7 @@ p3:[[262,222],[450,395],[665,375],[185,540],[830,515],[163,395],[212,322],[1105,
 [22,341,"X","Pintu Keluar","Exit"],[138,205,"R","Tanjakan (Turun)","Ramp (Down)"],[72,419,"St","Stor","Store"],
 [645,371,0,"Pokok Getah","Rubber Tree"],[151,75,"S","Tangga (Turun)","Staircase (Down)"],[1000,56,"S","Tangga (Turun)","Stairs (Down)"],[768,70,"AHU","AHU","AHU"]],
 p3:[[110,265],[130,335],[290,347],[660,345],[930,315],[1040,415],[1215,515],[940,555],[690,420],[480,410],[515,510],[330,410],[165,530],[200,425],[55,478],[225,385],[190,600],[810,490],[150,215],[1215,225],[920,222]]},
-{id:"d",bm:"Galeri D",en:"Gallery D",zh:"D 展馆",c:11,r:6,img:"img/d.webp",crop:[90,180,1150,465],cy:380,m:[
+{id:"d",bm:"Galeri D",en:"Gallery D",zh:"D 展馆",c:11,r:6,img:"d.webp",crop:[90,180,1150,465],cy:380,m:[
 [199,253,0,"Bilik Tayangan","Screening Room"],[951,65,"S","Tangga (Turun)","Staircase (Down)"],[302,65,"AHU","AHU","AHU"]],
 p3:[[265,395],[1150,255],[390,215]]}];
 
